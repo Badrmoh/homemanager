@@ -1,3 +1,7 @@
+-- Home Manager swaps an immutable symlink whose files retain fixed mtimes.
+-- Disable bytecode caching so config changes are never served from a prior generation.
+vim.loader.enable(false)
+
 -- lazy.nvim bootstrap + setup (temporary migration from vim.pack)
 -- lazy REQUIRES maplocalleader set BEFORE it loads
 vim.g.mapleader = " "
@@ -18,7 +22,7 @@ require("lazy").setup({
   },
   -- lockfile to a writable location â€” ~/.config is read-only (nix store)
   lockfile = vim.fn.stdpath("state") .. "/lazy-lock.json",
-  install = { colorscheme = { "tokyonight" } },
+  install = { colorscheme = { "catppuccin" } },
 })
 
 require("config")

@@ -11,17 +11,17 @@ vim.pack.add({
 })
 
 require("catppuccin").setup({
-  transparent_background = true,
+  transparent_background = false,
   -- Optional: Enable transparency for floating windows
   float = {
-    transparent = true,
+    transparent = false,
   },
 })
 
 require("tokyonight").setup({
-  transparent_background = true,
+  transparent_background = false,
   -- Optional: Enable transparency for floating windows
   float = {
-    transparent = true,
+    transparent = false,
   },
 })

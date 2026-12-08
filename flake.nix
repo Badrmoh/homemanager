@@ -8,15 +8,23 @@
       url = "github:nix-community/home-manager/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";   # same nixpkgs for both
     };
+    rex.url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
   };
-  outputs = { home-manager, nixpkgs, nixpkgs-unstable, ... }:
+  outputs = { home-manager, nixpkgs, nixpkgs-unstable, rex, ... }:
   let
     mkHome = { system, host }: home-manager.lib.homeManagerConfiguration {
       pkgs = nixpkgs.legacyPackages.${system};
       extraSpecialArgs = {
         unstable = nixpkgs-unstable.legacyPackages.${system};   # new
       };
-      modules = [ ./nix/hosts/${host}.nix ];   # → ./nix/rpi_home.nix
+      modules = [ 
+        ./nix/hosts/${host}.nix 
+        rex.homeManagerModules.default
+        {
+          programs.rex.enable = true;
+          services.rex.enable = true;
+        }
+      ];   # → ./nix/rpi_home.nix
     };
   in {
     homeConfigurations = {
