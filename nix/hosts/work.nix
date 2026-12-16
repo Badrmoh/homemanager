@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, unstable, ... }:
 {
   imports = [
 	  ../packages/build-essentials.nix
@@ -38,7 +38,10 @@
       "/home/badr/.ssh/badr.config"
     ];
   };
-  home.packages = with pkgs; [unzip openbao consul-template glab k9s kubernetes-helm rclone awscli kcl at pass dig sentry-cli openssl mc];
+  # pbcopy on top of `osc` (OSC 52 clipboard, works over SSH/tmux)
+  home.packages = let
+    pbcopy = pkgs.writeShellScriptBin "pbcopy" ''exec ${pkgs.osc}/bin/osc copy "$@"'';
+  in [pbcopy pkgs.osc] ++ (with pkgs; [unzip openbao consul-template glab k9s kubernetes-helm rclone awscli kcl at pass dig sentry-cli openssl unstable.ddev]);
   home.username = "badr";
   home.homeDirectory = "/home/badr";
   home.stateVersion = "26.05";

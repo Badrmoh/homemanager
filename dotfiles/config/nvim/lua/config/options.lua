@@ -59,6 +59,18 @@ vim.opt.path:append("**") -- include subdirs in search
 vim.opt.selection = "inclusive" -- include last char in selection
 vim.opt.mouse = "a" -- enable mouse support
 vim.opt.clipboard:append("unnamedplus") -- use system clipboard
+
+-- Copy via OSC 52 (works over SSH/tmux and without xclip/wl-clipboard).
+-- Paste reads from the unnamed register since most terminals block OSC 52 reads.
+local osc52 = require("vim.ui.clipboard.osc52")
+local function paste()
+	return { vim.fn.split(vim.fn.getreg(""), "\n"), vim.fn.getregtype("") }
+end
+vim.g.clipboard = {
+	name = "OSC 52",
+	copy = { ["+"] = osc52.copy("+"), ["*"] = osc52.copy("*") },
+	paste = { ["+"] = paste, ["*"] = paste },
+}
 vim.opt.modifiable = true -- allow buffer modifications
 vim.opt.encoding = "utf-8" -- set encoding
 
