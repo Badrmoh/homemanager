@@ -16,15 +16,11 @@
       pkgs = nixpkgs.legacyPackages.${system};
       extraSpecialArgs = {
         unstable = nixpkgs-unstable.legacyPackages.${system};   # new
+        rexModule = rex.homeManagerModules.default;
       };
       modules = [
         ./nix/hosts/${host}.nix
-        rex.homeManagerModules.default
-        {
-          programs.rex.enable = true;
-          services.rex.enable = true;
-        }
-      ];   # → ./nix/rpi_home.nix
+      ];
     };
   in {
     homeConfigurations = {
