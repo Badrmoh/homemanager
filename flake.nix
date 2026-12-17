@@ -1,11 +1,11 @@
 {
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
     #nix-ld.url = "github:Mic92/nix-ld";
     #inputs.nix-ld.inputs.nixpkgs.follows = "nixpkgs";
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";   # same nixpkgs for both
     };
     rex.url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
@@ -17,8 +17,8 @@
       extraSpecialArgs = {
         unstable = nixpkgs-unstable.legacyPackages.${system};   # new
       };
-      modules = [ 
-        ./nix/hosts/${host}.nix 
+      modules = [
+        ./nix/hosts/${host}.nix
         rex.homeManagerModules.default
         {
           programs.rex.enable = true;
